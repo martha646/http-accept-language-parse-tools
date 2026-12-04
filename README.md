@@ -34,3 +34,10 @@ The library does not guess which locale you meant.
 Duplicate tags are collapsed and the highest weight wins, matching how HTTP
 header fields are combined. Sorting is by weight descending, then by original
 position ascending, so equal-weight entries keep the order they appeared in.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
